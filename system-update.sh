@@ -101,6 +101,12 @@ then
 fi
 
 
+if [ command -v NAME >/dev/null 2>&1 -eq 0 ] ;
+then
+	echo "Missing pacman package manager"
+	exit 1
+fi
+
 DOWNLOADING_ENABLED=false
 
 if question "Do you want to allow downloading" ;
