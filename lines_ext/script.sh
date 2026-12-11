@@ -5,4 +5,9 @@ then
 	echo "hi"
 fi
 
-wc -l $(find . -name "*.$1") $(find . -name "*.$2")
+#wc -l $(find . -name "*.$1") $(find . -name "*.$2")
+
+for argument in "$@"
+do
+	echo $argument
+done
