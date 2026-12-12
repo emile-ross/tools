@@ -7,7 +7,15 @@ fi
 
 #wc -l $(find . -name "*.$1") $(find . -name "*.$2")
 
+all_files=""
+
 for argument in "$@"
 do
-	echo $argument
+	all_files+="$argument"
+
+	# echo all file paths
+	echo $(find . -maxdepth 1 -name "*$ext" | xargs wc -l)
+
 done
+
+echo $all_files
