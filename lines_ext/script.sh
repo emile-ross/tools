@@ -12,10 +12,7 @@ all_files=""
 for argument in "$@"
 do
 	all_files+="$argument"
-
-	# echo all file paths
-	echo $(find . -maxdepth 1 -name "*$ext" | xargs wc -l)
-
+	echo -e "\n" >> $all_files
 done
 
 echo $all_files
