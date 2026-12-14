@@ -1,28 +1,22 @@
 #!/usr/bin/env bash
 
-if [ $# -lt 2 ] ; then
-	echo "hi"
-fi
-
-#wc -l $(find . -name "*.$1") $(find . -name "*.$2")
-
-all_files=""
+all_extentions=""
 
 for argument in "$@" ; do
-	all_files+="$argument"
-	all_files+=$'\n'
+	all_extentions+="$argument"
+	all_extentions+=$'\n'
 done
 
-echo "$all_files"
+echo "$all_extentions"
 
-for file in $all_files ; do
-	if [ -f "$file" ] ; then
-		echo "Counting lines in $file..."
-		line_count=$(wc -l < "$file")
-		echo "Line count for $file: $line_count"
+for extention in $all_extentions ; do
+	if [ -f "$extention" ] ; then
+		echo "Counting lines in $extention..."
+		line_count=$(wc -l < "$extention")
+		echo "Line count for $extention: $line_count"
 		total_lines=$((total_lines + line_count))
 	else
-		echo "File $file does not exist."
+		echo "File $extention does not exist."
 	fi
 done
 
