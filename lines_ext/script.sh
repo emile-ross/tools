@@ -1,15 +1,6 @@
 #!/usr/bin/env bash
 
-all_extentions=""
-
-for argument in "$@" ; do
-	all_extentions+="$argument"
-	all_extentions+=$'\n'
-done
-
-echo "$all_extentions"
-
-for extention in $all_extentions ; do
+for extention in $@ ; do
 	if [ -f "$extention" ] ; then
 		echo "Counting lines in $extention..."
 		line_count=$(wc -l < "$extention")
