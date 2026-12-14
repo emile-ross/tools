@@ -12,7 +12,15 @@ all_files=""
 for argument in "$@"
 do
 	all_files+="$argument"
-	echo -e "\n" >> $all_files
+	all_files+=$'\n'
 done
 
 echo $all_files
+for file in $all_files; do
+	if [ -f "$file" ]; then
+		line_count=$(wc -l < "$file")
+		total_lines=$((total_lines + line_count))
+	else
+		echo "File $file does not exist."
+	fi
+done
