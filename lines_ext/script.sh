@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 
+
+all_files=""
+total_lines=0
+
 for extention in $@ ; do
-	if [ -f "$extention" ] ; then
-		echo "Counting lines in $extention..."
-		line_count=$(wc -l < "$extention")
-		echo "Line count for $extention: $line_count"
-		total_lines=$((total_lines + line_count))
-	else
-		echo "File $extention does not exist."
-	fi
+	all_files+=$(find . -name "*.$extention")
+	total_lines=$((total_lines + line_count))
 done
+
+wc -l $all_files
 
 echo "Total lines in all files: $total_lines"
